@@ -47,7 +47,7 @@ export const createRecipes = async (recipeData) => {
     return response.data.result;
   } catch (error) {
     console.error(
-      "❌ Lỗi khi tạo công thức:",
+      " Lỗi khi tạo công thức:",
       error.response?.data || error.message
     );
 
@@ -71,7 +71,7 @@ export const searchRecipe = async (searchParams) => {
     return response.data.result;
   } catch (error) {
     console.error(
-      "❌ Lỗi khi tìm kiếm công thức:",
+      " Lỗi khi tìm kiếm công thức:",
       error.response?.data || error.message
     );
     throw error;
@@ -86,7 +86,7 @@ export const searchRecipeByIngredients = async (keyword) => {
     return response.data.result;
   } catch (error) {
     console.error(
-      "❌ Lỗi khi tìm kiếm công thức theo nguyên liệu:",
+      "Lỗi khi tìm kiếm công thức theo nguyên liệu:",
       error.response?.data || error.message
     );
     throw error;
@@ -104,7 +104,7 @@ export const patchRecipeState = async (recipeId, newState) => {
     return response.data.result;
   } catch (error) {
     console.error(
-      `❌ Lỗi khi cập nhật trạng thái công thức:`,
+      `Lỗi khi cập nhật trạng thái công thức:`,
       error.response?.data || error.message
     );
 
@@ -146,7 +146,7 @@ export const updateFavoriteStatus = async (
     return response.data;
   } catch (error) {
     console.error(
-      "❌ Lỗi khi cập nhật trạng thái yêu thích:",
+      "Lỗi khi cập nhật trạng thái yêu thích:",
       error.response?.data || error.message
     );
     throw new Error("Lỗi hệ thống khi cập nhật trạng thái yêu thích");
@@ -166,14 +166,14 @@ export const getPagedRecipes = async ({ page, size, sort, categoryId }) => {
   params.append("categoryId", categoryId === null ? "null" : categoryId);
 
   const requestUrl = `/recipes/paged?${params.toString()}`;
-  console.log("📤 Đang gửi request GET tới:", requestUrl);
+  console.log(" Đang gửi request GET tới:", requestUrl);
 
   try {
     const response = await apiInstance.get(requestUrl);
-    // console.log("✅ API Response:", response.data);
-    return response.data.result; // Trả về result chứa content, last, ...
+
+    return response.data.result;
   } catch (err) {
-    console.error("❌ Lỗi khi gọi API:", err);
+    console.error(" Lỗi khi gọi API:", err);
     throw err;
   }
 };
@@ -183,15 +183,12 @@ export const getPagedIngredients = async ({ page, size, sort }) => {
   if (size !== undefined) params.append("size", size);
   params.append("sort", sort || "ingredientName,asc"); // Sắp xếp mặc định theo tên nguyên liệu
 
-  const requestUrl = `/ingredients/paged?${params.toString()}`;
-  // console.log("📤 Đang gửi request GET tới:", requestUrl);
-
   try {
     const response = await apiInstance.get(requestUrl);
-    //console.log("✅ API Response:", response.data);
+
     return response.data.result; // Trả về result chứa content, last, ...
   } catch (err) {
-    console.error("❌ Lỗi khi gọi API:", err);
+    console.error(" Lỗi khi gọi API:", err);
     throw err;
   }
 };
@@ -213,15 +210,15 @@ export const getPagedSeasonalRecipes = async ({ page, size, sort }) => {
   params.append("sort", sort || "generatedDate,desc");
 
   const requestUrl = `/recipes/seasonal/paged?${params.toString()}`;
-  // console.log("📤 Đang gửi request GET tới:", requestUrl);
+  // console.log(" Đang gửi request GET tới:", requestUrl);
 
   try {
     const response = await apiInstance.get(requestUrl);
-    //console.log("✅ API Response:", response.data);
+    //console.log("API Response:", response.data);
     return response.data.result; // Trả về result chứa content, last, ...
   } catch (error) {
     console.error(
-      "❌ Lỗi khi lấy công thức theo mùa:",
+      " Lỗi khi lấy công thức theo mùa:",
       error.response?.data || error.message
     );
     if (error.response?.status === 400) {

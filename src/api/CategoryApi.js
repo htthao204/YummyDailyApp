@@ -14,7 +14,7 @@ export const searchCategories = async (keyword) => {
     );
     return response.data.result;
   } catch (error) {
-    console.error("❌ Lỗi khi tìm kiếm danh mục:", error.message);
+    console.error(" Lỗi khi tìm kiếm danh mục:", error.message);
     throw error;
   }
 };
@@ -28,7 +28,7 @@ export const searchPagedCategories = async (keyword, page = 0, size = 10) => {
     );
     return response.data.result;
   } catch (error) {
-    console.error("❌ Lỗi khi tìm kiếm danh mục phân trang:", error.message);
+    console.error(" Lỗi khi tìm kiếm danh mục phân trang:", error.message);
     throw error;
   }
 };
@@ -37,9 +37,9 @@ export const fetchPagedCategories = async (page = 0, size = 10) => {
     const response = await apiInstance.get(
       `/categories/paged?page=${page}&size=${size}`
     );
-    return response.data.result; // trả về kết quả
+    return response.data.result;
   } catch (error) {
-    console.error("❌ Lỗi khi lấy danh mục phân trang:", error.message);
+    console.error(" Lỗi khi lấy danh mục phân trang:", error.message);
     throw error;
   }
 };
@@ -56,7 +56,7 @@ export const fetchPagedSearchCategories = async (
     );
     return response.data.result;
   } catch (error) {
-    console.error("❌ Lỗi khi tìm kiếm danh mục phân trang:", error.message);
+    console.error(" Lỗi khi tìm kiếm danh mục phân trang:", error.message);
     throw error;
   }
 };

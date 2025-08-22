@@ -25,25 +25,25 @@ export const connectWebSocket = async (
         new SockJS("http://192.168.3.103:8080/api/ws/notify"),
       reconnectDelay: 5000,
       onConnect: () => {
-        console.log("✅ WebSocket connected");
+        console.log(" WebSocket connected");
 
         if (onConnect) onConnect();
 
         // 👇 Subcribe vào kênh của user cụ thể
         stompClient.subscribe(`/topic/notifications/${userId}`, (message) => {
-          console.log("📥 Raw message từ WebSocket:", message.body);
+          console.log(" Raw message từ WebSocket:", message.body);
 
           try {
             onMessageReceived(message.body);
           } catch (error) {
-            console.error("❌ Lỗi parse JSON:", error);
-            console.error("🔍 Nội dung message bị lỗi:", message.body);
+            console.error(" Lỗi parse JSON:", error);
+            console.error(" Nội dung message bị lỗi:", message.body);
           }
         });
       },
 
       onStompError: (frame) => {
-        console.error("❌ STOMP error", frame);
+        console.error(" STOMP error", frame);
         if (onError) onError(frame);
       },
       onWebSocketError: (evt) => {
@@ -57,7 +57,7 @@ export const connectWebSocket = async (
 
     stompClient.activate();
   } catch (error) {
-    console.error("❌ Lỗi lấy user từ AsyncStorage:", error);
+    console.error(" Lỗi lấy user từ AsyncStorage:", error);
     if (onError) onError(error);
   }
 };

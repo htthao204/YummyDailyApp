@@ -22,10 +22,10 @@ const getAuthToken = async () => {
   try {
     const token = await AsyncStorage.getItem("authToken");
     cachedToken = token || null;
-    console.log("📦 Token lấy từ AsyncStorage:", cachedToken);
+    console.log(" Token lấy từ AsyncStorage:", cachedToken);
     return cachedToken;
   } catch (error) {
-    console.error("❌ Lỗi khi lấy token từ AsyncStorage:", error);
+    console.error(" Lỗi khi lấy token từ AsyncStorage:", error);
     return null;
   }
 };
@@ -35,9 +35,9 @@ export const setAuthToken = async (token) => {
   try {
     cachedToken = token;
     await AsyncStorage.setItem("authToken", token);
-    console.log("✅ Token đã được lưu vào AsyncStorage:", token);
+    console.log(" Token đã được lưu vào AsyncStorage:", token);
   } catch (error) {
-    console.error("❌ Lỗi khi lưu token vào AsyncStorage:", error);
+    console.error("Lỗi khi lưu token vào AsyncStorage:", error);
   }
 };
 
@@ -46,9 +46,9 @@ export const clearAuthToken = async () => {
   try {
     cachedToken = null;
     await AsyncStorage.multiRemove(["authToken", "userInfo"]); // Xoá cả token và user
-    console.log("🧹 Token và user đã được xóa khỏi AsyncStorage");
+    console.log(" Token và user đã được xóa khỏi AsyncStorage");
   } catch (error) {
-    console.error("❌ Lỗi khi xóa dữ liệu đăng nhập:", error);
+    console.error(" Lỗi khi xóa dữ liệu đăng nhập:", error);
   }
 };
 
@@ -56,7 +56,7 @@ export const clearAuthToken = async () => {
 apiInstance.interceptors.request.use(
   async (config) => {
     const token = await getAuthToken();
-    console.log("🚀 Token gửi đi:", token);
+    console.log(" Token gửi đi:", token);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -70,7 +70,7 @@ apiInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
     if (error.response?.status === 401) {
-      console.warn("⚠ Token hết hạn, yêu cầu đăng nhập lại!");
+      console.warn("Token hết hạn, yêu cầu đăng nhập lại!");
       await clearAuthToken();
     }
     return Promise.reject(error);

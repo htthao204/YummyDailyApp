@@ -1,4 +1,3 @@
-// components/KeyboardWrapper.js
 import React from "react";
 import {
   KeyboardAvoidingView,
